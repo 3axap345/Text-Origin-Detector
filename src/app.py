@@ -186,6 +186,7 @@ def aspect_signals(text, human_probability, human_threshold):
 
 
 def predict_text(text):
+    tokenizer, model, device, threshold = load_model()
     inputs = tokenizer(
         text,
         return_tensors="pt",
@@ -202,7 +203,7 @@ def predict_text(text):
     ai_probability = probs[AI_LABEL_ID].item()
     prediction = (
         HUMAN_LABEL_ID
-        if human_probability >= human_threshold
+        if human_probability >= threshold
         else AI_LABEL_ID
     )
     confidence = (
@@ -210,15 +211,15 @@ def predict_text(text):
         if prediction == HUMAN_LABEL_ID
         else 1.0 - human_probability
     )
-    return prediction, confidence, ai_probability, human_probability
+    return prediction, confidence, ai_probability, human_probability, threshold
 
 
 def analysis_record(text, file_name=""):
-    prediction, confidence, ai_probability, human_probability = predict_text(text)
+    prediction, confidence, ai_probability, human_probability, threshold = predict_text(text)
     features, ai_signals, human_signals = aspect_signals(
         text,
         human_probability,
-        human_threshold,
+        threshold,
     )
     now = datetime.now().isoformat(timespec="seconds")
     return {
@@ -230,6 +231,7 @@ def analysis_record(text, file_name=""):
         "confidence": confidence,
         "ai_probability": ai_probability,
         "human_probability": human_probability,
+        "human_threshold": threshold,
         "features": features,
         "ai_signals": ai_signals,
         "human_signals": human_signals,
@@ -443,10 +445,12 @@ def load_model():
     return tokenizer, model, device, threshold
 
 
-tokenizer, model, device, human_threshold = load_model()
+human_threshold = load_human_threshold(MODEL_DIR) if MODEL_DIR.exists() else DEFAULT_HUMAN_THRESHOLD
 
 st.title("Детектор происхождения текста")
-st.caption(f"Модель: {MODEL_DIR.name} | устройство: {device} | порог Human: {human_threshold:.3f}")
+st.caption(f"Модель: {MODEL_DIR.name} | устройство выберется при проверке | порог Human: {human_threshold:.3f}")
+if not MODEL_DIR.exists():
+    st.error(f"Папка модели не найдена: {MODEL_DIR}")
 
 check_tab, history_tab, dataset_tab = st.tabs(["Проверка", "История", "Датасет"])
 
@@ -476,7 +480,7 @@ with check_tab:
         if not user_input.strip():
             st.error("Пожалуйста, введите или загрузите текст для анализа.")
         else:
-            with st.spinner("Анализируем текст..."):
+            with st.spinner("Загружаем модель и анализируем текст... первая проверка может занять дольше."):
                 record = analysis_record(
                     user_input,
                     st.session_state.get("analysis_file_name", ""),
