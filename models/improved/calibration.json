@@ -1,0 +1,159 @@
+{
+  "human_threshold": 0.05,
+  "ai_label_id": 0,
+  "human_label_id": 1,
+  "metrics": {
+    "validation": {
+      "accuracy": 0.970108695652174,
+      "macro_f1": 0.970090806321716,
+      "confusion_matrix": [
+        [
+          183,
+          3
+        ],
+        [
+          8,
+          174
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n          AI     0.9581    0.9839    0.9708       186\n       Human     0.9831    0.9560    0.9694       182\n\n    accuracy                         0.9701       368\n   macro avg     0.9706    0.9700    0.9701       368\nweighted avg     0.9704    0.9701    0.9701       368\n"
+    },
+    "test": {
+      "accuracy": 0.964769647696477,
+      "macro_f1": 0.9647603305785124,
+      "confusion_matrix": [
+        [
+          181,
+          5
+        ],
+        [
+          8,
+          175
+        ]
+      ],
+      "classification_report": "              precision    recall  f1-score   support\n\n          AI     0.9577    0.9731    0.9653       186\n       Human     0.9722    0.9563    0.9642       183\n\n    accuracy                         0.9648       369\n   macro avg     0.9649    0.9647    0.9648       369\nweighted avg     0.9649    0.9648    0.9648       369\n"
+    },
+    "test_slices": [
+      {
+        "slice": "Source_type",
+        "value": "YouTube",
+        "support": 19,
+        "ai_count": 0,
+        "human_count": 19,
+        "accuracy": 0.8947368421052632,
+        "macro_f1": 0.4722222222222222
+      },
+      {
+        "slice": "Source_type",
+        "value": "Human",
+        "support": 32,
+        "ai_count": 0,
+        "human_count": 32,
+        "accuracy": 0.90625,
+        "macro_f1": 0.47540983606557374
+      },
+      {
+        "slice": "domain",
+        "value": "News",
+        "support": 69,
+        "ai_count": 38,
+        "human_count": 31,
+        "accuracy": 0.9130434782608695,
+        "macro_f1": 0.9121392190152802
+      },
+      {
+        "slice": "Source_type",
+        "value": "Gemini-AI",
+        "support": 26,
+        "ai_count": 26,
+        "human_count": 0,
+        "accuracy": 0.9230769230769231,
+        "macro_f1": 0.48
+      },
+      {
+        "slice": "domain",
+        "value": "Social",
+        "support": 79,
+        "ai_count": 39,
+        "human_count": 40,
+        "accuracy": 0.9367088607594937,
+        "macro_f1": 0.9367088607594937
+      },
+      {
+        "slice": "domain",
+        "value": "Science",
+        "support": 24,
+        "ai_count": 0,
+        "human_count": 24,
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.48936170212765956
+      },
+      {
+        "slice": "Source_type",
+        "value": "Human-Science",
+        "support": 24,
+        "ai_count": 0,
+        "human_count": 24,
+        "accuracy": 0.9583333333333334,
+        "macro_f1": 0.48936170212765956
+      },
+      {
+        "slice": "Source_type",
+        "value": "Gemini-Social",
+        "support": 25,
+        "ai_count": 25,
+        "human_count": 0,
+        "accuracy": 0.96,
+        "macro_f1": 0.4897959183673469
+      },
+      {
+        "slice": "Source_type",
+        "value": "Wiki-General",
+        "support": 87,
+        "ai_count": 0,
+        "human_count": 87,
+        "accuracy": 0.9885057471264368,
+        "macro_f1": 0.49710982658959535
+      },
+      {
+        "slice": "domain",
+        "value": "General",
+        "support": 192,
+        "ai_count": 105,
+        "human_count": 87,
+        "accuracy": 0.9947916666666666,
+        "macro_f1": 0.9947401583431499
+      },
+      {
+        "slice": "Source_type",
+        "value": "Gemini-General",
+        "support": 84,
+        "ai_count": 84,
+        "human_count": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      {
+        "slice": "Source_type",
+        "value": "Gemini-Quality",
+        "support": 21,
+        "ai_count": 21,
+        "human_count": 0,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      {
+        "slice": "Source_type",
+        "value": "Pikabu",
+        "support": 13,
+        "ai_count": 0,
+        "human_count": 13,
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      }
+    ],
+    "chosen_threshold": 0.05,
+    "dataset": "C:\\Users\\User\\Downloads\\dataset.xlsx",
+    "base_model": "D:\\Games\\project\\models\\base"
+  }
+}

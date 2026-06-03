@@ -1,0 +1,11 @@
+streamlit
+torch
+transformers
+pandas
+openpyxl
+scikit-learn
+numpy
+safetensors
+python-docx
+pypdf
+reportlab
