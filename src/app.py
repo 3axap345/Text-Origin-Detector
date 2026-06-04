@@ -7,18 +7,6 @@ from xml.sax.saxutils import escape
 
 import pandas as pd
 import streamlit as st
-import torch
-from docx import Document
-from pypdf import PdfReader
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
-from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
-from transformers.models.auto.modeling_auto import AutoModelForSequenceClassification
-from transformers.models.auto.tokenization_auto import AutoTokenizer
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +57,8 @@ def extract_text_from_upload(uploaded_file):
         return decode_uploaded_text(uploaded_file)
 
     if suffix == ".docx":
+        from docx import Document
+
         document = Document(BytesIO(uploaded_file.getvalue()))
         paragraphs = [paragraph.text for paragraph in document.paragraphs]
         table_cells = []
@@ -78,6 +68,8 @@ def extract_text_from_upload(uploaded_file):
         return "\n".join([*paragraphs, *table_cells])
 
     if suffix == ".pdf":
+        from pypdf import PdfReader
+
         reader = PdfReader(BytesIO(uploaded_file.getvalue()))
         pages = []
         for page in reader.pages:
@@ -186,6 +178,8 @@ def aspect_signals(text, human_probability, human_threshold):
 
 
 def predict_text(text):
+    import torch
+
     tokenizer, model, device, threshold = load_model()
     inputs = tokenizer(
         text,
@@ -266,6 +260,9 @@ def load_history():
 
 
 def register_pdf_font():
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
     font_path = Path("C:/Windows/Fonts/arial.ttf")
     if font_path.exists() and "Arial" not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont("Arial", str(font_path)))
@@ -273,6 +270,12 @@ def register_pdf_font():
 
 
 def build_pdf_report(record):
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import mm
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
     buffer = BytesIO()
     font_name = register_pdf_font()
     styles = getSampleStyleSheet()
@@ -425,6 +428,9 @@ st.set_page_config(
 
 @st.cache_resource
 def load_model():
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
     if not MODEL_DIR.exists():
         raise FileNotFoundError(f"Папка модели не найдена: {MODEL_DIR}")
 
@@ -474,7 +480,7 @@ with check_tab:
             height=320,
             placeholder="Вставьте текст или загрузите файл...",
         )
-        analyze = st.button("Проверить текст", type="primary", use_container_width=True)
+        analyze = st.button("Проверить текст", type="primary", width="stretch")
 
     if analyze:
         if not user_input.strip():
@@ -518,7 +524,7 @@ with check_tab:
                 data=report_pdf,
                 file_name=f"ai_text_report_{analysis['created_at'].replace(':', '-')}.pdf",
                 mime="application/pdf",
-                use_container_width=True,
+                width="stretch",
             )
         else:
             st.info("После проверки здесь появятся вердикт, вероятности и отчёт.")
@@ -554,7 +560,7 @@ with check_tab:
                     columns=["Признак", "Значение"],
                 ),
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
 
         st.subheader("Модель ошиблась")
@@ -615,7 +621,7 @@ with history_tab:
         st.dataframe(
             history[existing_columns].sort_values("created_at", ascending=False),
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
         csv = history.to_csv(index=False).encode("utf-8-sig")
         st.download_button(
@@ -639,11 +645,11 @@ with dataset_tab:
         if "Label" in dataset.columns:
             label_counts = dataset["Label"].map(LABEL_NAMES).fillna(dataset["Label"]).value_counts().reset_index()
             label_counts.columns = ["Метка", "Количество"]
-            st.dataframe(label_counts, hide_index=True, use_container_width=True)
+            st.dataframe(label_counts, hide_index=True, width="stretch")
 
         if "domain" in dataset.columns:
             domain_counts = dataset["domain"].value_counts().reset_index()
             domain_counts.columns = ["Домен", "Количество"]
-            st.dataframe(domain_counts, hide_index=True, use_container_width=True)
+            st.dataframe(domain_counts, hide_index=True, width="stretch")
     else:
         st.warning("Файл dataset.xlsx пока не найден.")

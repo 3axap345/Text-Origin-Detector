@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 logs/*.log
-.streamlit/
+.streamlit/*
+!.streamlit/config.toml
 .venv/
 venv/
 *.tmp
