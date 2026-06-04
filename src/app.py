@@ -441,8 +441,13 @@ def load_model():
             f"В папке модели не хватает файлов: {', '.join(missing_files)}"
         )
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
-    model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(
+        MODEL_DIR,
+        local_files_only=True,
+        low_cpu_mem_usage=True,
+        use_safetensors=True,
+    )
     model.eval()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -487,12 +492,20 @@ with check_tab:
             st.error("Пожалуйста, введите или загрузите текст для анализа.")
         else:
             with st.spinner("Загружаем модель и анализируем текст... первая проверка может занять дольше."):
-                record = analysis_record(
-                    user_input,
-                    st.session_state.get("analysis_file_name", ""),
-                )
-                st.session_state["last_analysis"] = record
-                append_history(record)
+                try:
+                    record = analysis_record(
+                        user_input,
+                        st.session_state.get("analysis_file_name", ""),
+                    )
+                    st.session_state["last_analysis"] = record
+                    append_history(record)
+                except Exception as error:
+                    st.session_state.pop("last_analysis", None)
+                    st.error(f"Не удалось выполнить проверку: {error}")
+                    st.info(
+                        "Если это произошло на Hugging Face Space, откройте Logs. "
+                        "Чаще всего причина в нехватке RAM при загрузке модели."
+                    )
 
     analysis = st.session_state.get("last_analysis")
     with result_col:
