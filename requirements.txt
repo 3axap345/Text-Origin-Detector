@@ -1,6 +1,7 @@
 streamlit
 torch
 transformers
+accelerate
 pandas
 openpyxl
 scikit-learn
