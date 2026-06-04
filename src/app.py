@@ -431,6 +431,8 @@ def load_model():
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
+    torch.set_num_threads(1)
+
     if not MODEL_DIR.exists():
         raise FileNotFoundError(f"Папка модели не найдена: {MODEL_DIR}")
 
@@ -445,6 +447,7 @@ def load_model():
     model = AutoModelForSequenceClassification.from_pretrained(
         MODEL_DIR,
         local_files_only=True,
+        dtype=torch.float16,
         low_cpu_mem_usage=True,
         use_safetensors=True,
     )
