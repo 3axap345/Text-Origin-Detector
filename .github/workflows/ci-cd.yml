@@ -65,7 +65,11 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::HF_TOKEN secret is not set. Add it in GitHub Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
           git config --global user.email "github-actions@github.com"
           git config --global user.name "github-actions"
-          git remote add space https://user:${HF_TOKEN}@huggingface.co/spaces/3axapAI/russian-ai-detector
-          git push --force space main
+          git remote add space "https://user:${HF_TOKEN}@huggingface.co/spaces/3axapAI/russian-ai-detector"
+          git push --force space HEAD:main
