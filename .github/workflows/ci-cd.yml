@@ -71,5 +71,5 @@ jobs:
           fi
           git config --global user.email "github-actions@github.com"
           git config --global user.name "github-actions"
-          git remote add space "https://3axapAI:${HF_TOKEN}@huggingface.co/spaces/3axapAI/russian-ai-detector"
+          git remote add space "https://user:${HF_TOKEN}@huggingface.co/spaces/3axapAI/russian-ai-detector"
           git push --force space HEAD:main
