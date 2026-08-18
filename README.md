@@ -224,23 +224,22 @@ The app was optimized for Hugging Face Spaces after startup and runtime issues w
 
 If the Space shows a black screen after pressing the analysis button, check runtime/container logs. A plain `Stopping...` message without a Python traceback usually means the container was stopped externally, often because the model is too large for the available RAM.
 
-## AI-Assisted Development Notes
+## AI-Assisted Development Workflow
 
-This repository was developed and refined with AI-assisted coding tools.
+This project followed a developer-led, AI-assisted workflow. The system architecture, model choice, dataset structure, application behavior, deployment strategy, and final implementation decisions were designed and reviewed by the developer. AI coding tools were used to accelerate routine engineering work, compare implementation options, and make iteration faster.
 
-Codex contributions in this workspace included:
+Codex was used in this repository as a development assistant for tasks such as:
 
 - diagnosing Hugging Face Spaces startup and runtime failures;
+- reviewing project structure, model metadata, metrics, Git LFS setup, and runtime logs;
+- proposing and applying deployment-focused improvements;
 - moving heavy imports into lazy function-level imports;
-- reducing model-loading memory usage;
-- adding `accelerate` to the dependency list;
-- updating Streamlit API usage;
-- adding hosted Streamlit configuration;
-- checking model metadata, metrics, Git LFS setup, and runtime logs;
+- reducing model-loading memory usage with `low_cpu_mem_usage`, `safetensors`, `float16`, and `accelerate`;
+- updating Streamlit API usage and hosted configuration;
 - generating an extended project report in `Отчет_1_дополненный.docx`;
 - translating and expanding this README.
 
-Claude Code was also used as an AI coding assistant for code generation and refactoring work during project development. Its role was to help produce and improve project code, while final project-specific adjustments, deployment fixes, documentation updates, and verification were performed in this repository.
+Claude Code was also used as part of the AI-assisted development workflow, mainly for code generation and refactoring support. It helped speed up repetitive implementation work, while architectural direction, validation, project-specific trade-offs, and final changes remained under developer control.
 
 ## Notes and Limitations
 
